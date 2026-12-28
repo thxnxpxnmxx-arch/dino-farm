@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>ฟาร์มดึกดำบรรพ์</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Itim&display=swap">
+<style>
+:root{--stone:#DDD5C2;--ink:#33261A;--fern:#3F6B2A;--gold:#E8B52E;--alert:#C2451E;
+  --sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--sar:env(safe-area-inset-right,0px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none;background:#3F5A32;color:var(--ink);
+  font:16px Itim,sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#game{position:fixed;left:0;top:0;width:100%;height:100vh;height:100dvh}
+canvas{display:block;touch-action:none}
+#hud,#bar,#seedbar,#placebar,#popup,#toast{position:fixed;display:flex;gap:6px;justify-content:center;align-items:center;pointer-events:none}
+#hud{top:var(--sat);left:0;right:0;min-height:52px;padding:4px 8px;z-index:2}
+#bar{left:0;right:0;bottom:var(--sab);padding:4px 8px;z-index:2}
+#bar .btn{flex:1;height:56px}
+#seedbar,#placebar{left:50%;transform:translateX(-50%);bottom:calc(var(--sab) + 4px);width:min(420px,100%);flex-wrap:wrap;padding:0 6px;z-index:3}
+#placebar .btn{flex:1;height:56px}
+#seedbar .btn{flex:1;padding:2px}
+#backdrop{position:fixed;inset:0;z-index:4}
+#panel{position:fixed;left:0;right:0;bottom:0;max-height:70%;overflow:auto;touch-action:pan-y;z-index:5;
+  background:var(--stone);border:3px solid var(--ink);border-radius:16px 16px 0 0;padding:12px 12px calc(12px + var(--sab))}
+#popup{inset:0;z-index:6}
+#tut{position:fixed;inset:0;pointer-events:none;z-index:7}
+#toast{left:0;right:0;top:calc(var(--sat) + 56px);z-index:8}
+#load{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;gap:16px;align-items:center;justify-content:center;
+  background:#3F5A32;color:#fff;text-align:center;padding:16px}
+#load .prog{width:min(320px,80%)}
+#loadfill{width:0}
+#debug{position:fixed;left:0;top:0;max-width:85%;max-height:35%;overflow:auto;z-index:10;pointer-events:none;
+  background:#c00;color:#fff;font:14px monospace;white-space:pre-wrap;padding:4px}
+.hide{display:none!important}
+.btn{pointer-events:auto;min-width:44px;min-height:44px;padding:4px 12px;font:inherit;color:var(--ink);
+  background:var(--stone);border:2px solid var(--ink);border-radius:12px}
+.btn:focus-visible{outline:3px solid #fff}
+.main{background:var(--fern);color:#fff}
+.warn{background:var(--alert);color:#fff}
+.off{filter:grayscale(1);opacity:.55}
+.tabs{display:flex;gap:6px;margin-bottom:8px}
+.tabs .on,.btn.on{box-shadow:0 0 0 3px var(--gold)}
+.row{display:flex;align-items:center;gap:8px;padding:6px 0}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}
+.card{background:var(--stone);border:2px solid var(--ink);border-radius:12px;padding:6px 12px}
+.ico{width:44px;height:44px;object-fit:contain}
+.prog{height:12px;background:var(--ink);border-radius:6px;overflow:hidden}
+.prog>*{height:100%;background:var(--gold)}
+.have{color:var(--fern)}
+.lack{color:var(--alert)}
+input,textarea{font:inherit;pointer-events:auto;-webkit-user-select:text;user-select:text}
+@media (orientation:landscape){
+  #bar{flex-direction:column;left:auto;right:var(--sar);top:52px;bottom:0;padding:4px 8px}
+  #bar .btn{flex:none;width:64px;height:64px;padding:2px}
+  #panel{left:auto;top:0;width:min(380px,50%);max-height:none;border-radius:16px 0 0 16px}
+}
+</style>
+</head>
+<body>
+<div id="game"></div>
+<div id="hud"></div>
+<div id="bar"></div>
+<div id="seedbar" class="hide"></div>
+<div id="placebar" class="hide"></div>
+<div id="backdrop" class="hide"></div>
+<div id="panel" class="hide"></div>
+<div id="popup" class="hide"></div>
+<div id="tut" class="hide"></div>
+<div id="toast"></div>
+<div id="load"><h1>ฟาร์มดึกดำบรรพ์</h1><div class="prog"><div id="loadfill"></div></div></div>
+<div id="debug" class="hide"></div>
+<script src="https://cdn.jsdelivr.net/npm/phaser@3.90.0/dist/phaser.min.js"></script>
+<script src="config.js"></script>
+<script src="save.js"></script>
+<script src="farm.js"></script>
+<script src="dino.js"></script>
+<script src="production.js"></script>
+<script src="orders.js"></script>
+<script src="ui.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
